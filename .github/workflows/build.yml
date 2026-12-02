@@ -17,3 +17,5 @@ jobs:
         with:
           name: ListenSync-macOS
           path: dist/ListenSync-mac.zip
+
+          
