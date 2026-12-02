@@ -1,28 +1,19 @@
-name: Build
+name: Build macOS
 on: [push, workflow_dispatch]
 jobs:
   build:
-    strategy:
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Build Windows exe
-        if: runner.os == 'Windows'
-        run: pyinstaller --noconfirm --onefile --windowed --name ListenSync listensync.py
       - name: Build macOS app
-        if: runner.os == 'macOS'
         run: |
           pyinstaller --noconfirm --windowed --name ListenSync listensync.py
           ditto -c -k --keepParent dist/ListenSync.app dist/ListenSync-mac.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: ListenSync-${{ runner.os }}
-          path: |
-            dist/ListenSync.exe
-            dist/ListenSync-mac.zip
+          name: ListenSync-macOS
+          path: dist/ListenSync-mac.zip
